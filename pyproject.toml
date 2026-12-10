@@ -1,0 +1,95 @@
+[project]
+name = "arctica-bench"
+version = "0.1.0"
+description = "Benchmarking tool for frozen embedding models - no finetuning allowed."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Spheer" }]
+keywords = [
+    "benchmark",
+    "embeddings",
+    "foundation models",
+    "geospatial",
+    "remote sensing",
+    "earth observation",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Typing :: Typed",
+]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "affine>=3.0.1",
+    "beartype>=0.23.1",
+    "dask>=2026.8.0",
+    "fsspec>=2026.9.0",
+    "geopandas>=1.2.0",
+    "huggingface-hub>=2.2.0",
+    "jaxtyping>=0.3.11",
+    "numpy>=2.5.4",
+    "odc-geo>=0.5.3",
+    "pandas>=3.0.6",
+    "pyarrow>=26.0.0",
+    "rasterio>=1.5.2",
+    "rioxarray>=0.23.0",
+    "s3fs>=2026.9.0",
+    "scikit-learn>=1.9.1",
+    "shapely>=2.2.0",
+    "xarray>=2026.9.0",
+    "zarr>=3.4.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Spheer-ai/arctica-bench"
+Repository = "https://github.com/Spheer-ai/arctica-bench"
+Issues = "https://github.com/Spheer-ai/arctica-bench/issues"
+
+[project.scripts]
+arctica-bench = "arctica_bench.run:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.1.1",
+    "ruff>=0.17.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+# jaxtyping shape strings like "pixel band" are not Python expressions.
+ignore = ["F722"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.pyright]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
+# From strict mode, the checks that concern our own code. Full strict mode mostly flags the
+# untyped parts of scikit-learn, shapely and geopandas.
+reportMissingParameterType = "error"
+reportUnnecessaryCast = "error"
+reportUnnecessaryComparison = "error"
+reportUnnecessaryIsInstance = "error"
+reportUnnecessaryTypeIgnoreComment = "error"
+reportUntypedFunctionDecorator = "error"

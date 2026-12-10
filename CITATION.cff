@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: >-
+  If you use Arctica Bench, please cite it as below, and also cite the benchmark datasets and
+  embedding models you use (see the README).
+title: "Arctica Bench: benchmarking precomputed geospatial embeddings"
+type: software
+authors:
+  - name: Spheer
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/Spheer-ai/arctica-bench"
+keywords:
+  - benchmark
+  - embeddings
+  - foundation models
+  - geospatial
+  - remote sensing
